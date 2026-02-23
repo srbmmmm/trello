@@ -1,40 +1,61 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { useBoard } from "@/context/BoardContext";
 import { ListColumn } from "@/components/ListColumn";
 import { CardModal } from "@/components/CardModal";
+import { useBoardTitle } from "@/hooks/useBoardTitle";
+import { useAddList } from "@/hooks/useAddList";
 import styles from "./style.module.scss";
+import { useState } from "react";
+
+function BoardTitle() {
+  const { boardTitle } = useBoard();
+  const {
+    isEditing,
+    tempTitle,
+    setTempTitle,
+    startEditing,
+    saveTitle,
+    handleKeyDown,
+  } = useBoardTitle();
+
+  if (isEditing) {
+    return (
+      <input
+        className={styles.boardTitleInput}
+        autoFocus
+        value={tempTitle}
+        onChange={(e) => setTempTitle(e.target.value)}
+        onBlur={saveTitle}
+        onKeyDown={handleKeyDown}
+        style={{ width: `${Math.max(tempTitle.length * 12, 150)}px` }}
+      />
+    );
+  }
+
+  return (
+    <div className={styles.boardTitle} onClick={startEditing}>
+      {boardTitle}
+    </div>
+  );
+}
 
 export function Board() {
-  const { boardData, addList, boardTitle, updateBoardTitle } = useBoard();
-
-  const [isEditingTitle, setIsEditingTitle] = useState(false);
-  const [tempTitle, setTempTitle] = useState(boardTitle);
-  const [isAddingList, setIsAddingList] = useState(false);
-  const [newListTitle, setNewListTitle] = useState("");
+  const { boardData } = useBoard();
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [activeListId, setActiveListId] = useState<string | null>(null);
 
-  useEffect(() => {
-    setTempTitle(boardTitle);
-  }, [boardTitle]);
-
-  const handleTitleBlur = () => {
-    setIsEditingTitle(false);
-    if (tempTitle.trim() !== "") updateBoardTitle(tempTitle);
-    else setTempTitle(boardTitle);
-  };
-
-  const handleAddList = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newListTitle.trim()) return;
-    addList(newListTitle);
-    setNewListTitle("");
-    setIsAddingList(false);
-  };
+  const {
+    isAdding: isAddingList,
+    title: newListTitle,
+    setTitle: setNewListTitle,
+    startAdding: startAddingList,
+    cancelAdding: cancelAddingList,
+    submitList: handleAddList,
+    handleKeyDown: handleListKeyDown,
+  } = useAddList();
 
   const openCard = (listId: string, cardId: string) => {
     setActiveListId(listId);
@@ -52,24 +73,7 @@ export function Board() {
     <DndProvider backend={HTML5Backend}>
       <div className={styles.boardContainer}>
         <div className={styles.topBar}>
-          {isEditingTitle ? (
-            <input
-              className={styles.boardTitleInput}
-              autoFocus
-              value={tempTitle}
-              onChange={(e) => setTempTitle(e.target.value)}
-              onBlur={handleTitleBlur}
-              onKeyDown={(e) => e.key === "Enter" && handleTitleBlur()}
-              style={{ width: `${Math.max(tempTitle.length * 12, 150)}px` }}
-            />
-          ) : (
-            <div
-              className={styles.boardTitle}
-              onClick={() => setIsEditingTitle(true)}
-            >
-              {boardTitle}
-            </div>
-          )}
+          <BoardTitle />
         </div>
 
         <div className={styles.canvas}>
@@ -83,19 +87,36 @@ export function Board() {
 
           <div className={styles.addListWrapper}>
             {isAddingList ? (
-              <form onSubmit={handleAddList}>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleAddList();
+                }}
+              >
                 <input
                   autoFocus
                   value={newListTitle}
                   onChange={(e) => setNewListTitle(e.target.value)}
+                  onKeyDown={handleListKeyDown}
                   placeholder="Enter list title..."
                 />
-                <button type="submit">Add List</button>
+                <div className={styles.actions}>
+                  <button type="submit" className={styles.addButton}>
+                    Add List
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.cancelButton}
+                    onClick={cancelAddingList}
+                  >
+                    ×
+                  </button>
+                </div>
               </form>
             ) : (
               <button
                 className={styles.placeholderBtn}
-                onClick={() => setIsAddingList(true)}
+                onClick={startAddingList}
               >
                 + Add another list
               </button>

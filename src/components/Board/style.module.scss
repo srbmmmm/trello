@@ -7,7 +7,6 @@
 .topBar {
   height: auto;
   min-height: 48px;
-  // Use a transparent version of the text color for the overlay
   background-color: rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: center;
@@ -49,6 +48,29 @@
   padding: $gap-lg;
   display: flex;
   align-items: flex-start;
+
+  // Custom scrollbar styling
+  &::-webkit-scrollbar {
+    height: 12px; // Height for horizontal scrollbar
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+  }
+
+  // Firefox support
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) rgba(0, 0, 0, 0.1);
 }
 
 .addListWrapper {
@@ -72,16 +94,35 @@
       border: 2px solid $btn-primary;
     }
 
-    button {
+    .actions {
+      display: flex;
+      gap: $gap-sm;
+    }
+
+    .addButton {
       background: $btn-success;
       color: $text-on-dark;
       border: none;
-      padding: 6px;
+      padding: 6px 12px;
       border-radius: $radius;
       cursor: pointer;
 
       &:hover {
         background-color: $btn-success-hover;
+      }
+    }
+
+    .cancelButton {
+      background: none;
+      border: none;
+      color: $text-on-dark;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+
+      &:hover {
+        color: $text-main;
       }
     }
   }
@@ -93,5 +134,26 @@
     width: 100%;
     text-align: left;
     cursor: pointer;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .canvas {
+    padding: $gap-md;
+  }
+
+  .addListWrapper {
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .boardTitle {
+    font-size: 16px;
+  }
+
+  .boardTitleInput {
+    font-size: 16px;
   }
 }

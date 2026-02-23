@@ -64,12 +64,11 @@
   }
 }
 
-// --- POPUP MENU ---
 .menuPopup {
   position: absolute;
   top: 36px;
   left: 220px;
-  width: 304px; // Fixed width matching Trello
+  width: 304px;
   background: $card-bg;
   border-radius: $radius;
   box-shadow:
@@ -93,7 +92,7 @@
 
     .headerTitle {
       grid-column: 2;
-      color: $text-light; // Adjusted to match the grey-blue picture
+      color: $text-light;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -140,7 +139,7 @@
       font-size: 14px;
       color: $text-main;
       cursor: pointer;
-      font-weight: 600; // Adjusted to be semi-bold to match picture
+      font-weight: 600;
 
       &:hover {
         background-color: $btn-neutral-hover;
@@ -155,10 +154,8 @@
       line-height: 20px;
       color: $text-main;
       font-weight: 400;
-
       white-space: normal;
       word-wrap: break-word;
-      overflow-wrap: break-word;
     }
 
     .dangerBtn {
@@ -170,7 +167,7 @@
       border-radius: $radius;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.3); // Extends drop shadow
+      box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.3);
 
       &:hover {
         background-color: $btn-danger-hover;
@@ -258,5 +255,40 @@
   &:hover {
     background-color: $btn-neutral-hover;
     color: $text-main;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .list {
+    width: 260px;
+    min-width: 260px;
+    padding: $gap-md;
+  }
+
+  .menuPopup {
+    left: auto;
+    right: 0;
+    width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .list {
+    width: 85vw;
+    min-width: 85vw;
+  }
+
+  .card {
+    padding: $gap-sm $gap-md;
+  }
+
+  .header h3,
+  .header input {
+    font-size: 14px;
+  }
+
+  .openAddBtn {
+    font-size: 13px;
   }
 }
