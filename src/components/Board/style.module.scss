@@ -5,13 +5,40 @@
 }
 
 .topBar {
-  height: 40px;
+  height: auto;
+  min-height: 48px;
+  // Use a transparent version of the text color for the overlay
   background-color: rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: center;
-  padding: 0 16px;
-  color: white;
+  padding: 8px 16px;
+  color: $text-on-dark;
+}
+
+.boardTitle {
+  font-size: 18px;
   font-weight: bold;
+  padding: 0 12px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  border-radius: $radius;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.boardTitleInput {
+  font-size: 18px;
+  font-weight: bold;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: $radius;
+  border: 2px solid $btn-primary;
+  background: $card-bg;
+  color: $text-main;
 }
 
 .canvas {
@@ -38,25 +65,31 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
+
     input {
       padding: 8px;
-      border-radius: 3px;
+      border-radius: $radius;
       border: 2px solid $btn-primary;
     }
+
     button {
       background: $btn-success;
-      color: white;
+      color: $text-on-dark;
       border: none;
       padding: 6px;
-      border-radius: 3px;
+      border-radius: $radius;
       cursor: pointer;
+
+      &:hover {
+        background-color: $btn-success-hover;
+      }
     }
   }
 
   .placeholderBtn {
     background: none;
     border: none;
-    color: white;
+    color: $text-on-dark;
     width: 100%;
     text-align: left;
     cursor: pointer;

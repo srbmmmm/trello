@@ -1,20 +1,58 @@
-// Colors
-$board-bg: #0079bf;
-$list-bg: #ebecf0;
-$card-bg: #ffffff;
-$text-main: #172b4d;
-$text-light: #5e6c84;
-$btn-primary: #0079bf;
-$btn-success: #5aac44;
-$btn-danger: #cf513d;
-$btn-hover: rgba(9, 30, 66, 0.08);
+// src/styles/_variables.scss
 
-// Spacing & Layout
+// --- 1. Board & Layout Colors ---
+$board-bg: #0079bf; // Classic Trello Blue
+$list-bg: #ebecf0; // Light Grey for Lists
+$list-bg-hover: #e2e4e9; // Slightly darker when hovering specific areas
+$modal-overlay: rgba(0, 0, 0, 0.64);
+
+// --- 2. Card & Content Colors ---
+$card-bg: #ffffff;
+$card-bg-hover: #f4f5f7;
+$card-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
+
+// --- 3. Typography ---
+$text-main: #172b4d; // Dark Blue-Grey (Primary Text)
+$text-light: #5e6c84; // Light Grey (Metadata, timestamps)
+$text-on-dark: #ffffff; // Text on Board Header/Buttons
+$link-color: #0052cc;
+
+// --- 4. Buttons & Actions ---
+// Primary (Blue - rarely used in this specific UI but good to have)
+$btn-primary: #0079bf;
+$btn-primary-hover: #026aa7;
+
+// Success (Green - "Add Card", "Add List")
+$btn-success: #5aac44;
+$btn-success-hover: #61bd4f;
+
+// Danger (Red - "Delete", "Remove")
+$btn-danger: #b04632;
+$btn-danger-hover: #933b27;
+
+// Neutral/Secondary (Grey buttons)
+$btn-neutral: rgba(9, 30, 66, 0.04);
+$btn-neutral-hover: rgba(9, 30, 66, 0.08);
+
+// --- 5. Inputs & Borders ---
+$input-border: #dfe1e6;
+$input-border-focus: #0079bf;
+$divider-color: rgba(9, 30, 66, 0.13);
+
+// --- 6. Comments ---
+$comment-bubble-bg: #f4f5f7;
+
+// --- 7. Dimensions & Spacing ---
 $list-width: 272px;
+$radius: 3px;
 $gap-sm: 4px;
 $gap-md: 8px;
 $gap-lg: 12px;
-$radius: 3px;
 
-// Shadows
-$shadow-card: 0 1px 0 rgba(9, 30, 66, 0.25);
+// --- 8. Mixins (Helper for standardized Focus styles) ---
+@mixin focus-outline {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4px $btn-primary;
+}

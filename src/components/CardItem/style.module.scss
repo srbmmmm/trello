@@ -1,14 +1,15 @@
 .card {
   background-color: $card-bg;
   border-radius: $radius;
-  box-shadow: $shadow-card;
+  box-shadow: $card-shadow;
   padding: $gap-md;
   margin-bottom: $gap-md;
   cursor: pointer;
   position: relative;
+  transition: background-color 0.1s;
 
   &:hover {
-    background-color: #f4f5f7;
+    background-color: $card-bg-hover;
 
     .deleteBtn {
       opacity: 1;
@@ -16,15 +17,34 @@
   }
 
   .title {
-    margin: 0;
+    margin: 0 0 8px 0;
     font-size: 14px;
     color: $text-main;
+    word-wrap: break-word;
   }
 
-  .meta {
-    margin-top: 6px;
+  .footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .commentBtn {
+    background-color: $btn-neutral;
+    border: none;
+    border-radius: $radius;
+    padding: 4px 8px;
     font-size: 11px;
     color: $text-light;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    &:hover {
+      background-color: $btn-neutral-hover;
+      color: $text-main;
+    }
   }
 
   .deleteBtn {
