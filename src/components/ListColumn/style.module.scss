@@ -1,0 +1,83 @@
+.list {
+  background-color: $list-bg;
+  width: $list-width;
+  min-width: $list-width; // Prevent shrinking
+  border-radius: $radius;
+  padding: $gap-lg;
+  margin-right: $gap-lg;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $gap-lg;
+  font-weight: 600;
+  color: $text-main;
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: $text-light;
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+.cardsContainer {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 10px;
+}
+
+.addArea {
+  margin-top: $gap-md;
+
+  input {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid $btn-primary;
+    border-radius: $radius;
+    margin-bottom: $gap-sm;
+  }
+
+  .actions {
+    display: flex;
+    gap: $gap-sm;
+  }
+
+  .addBtn {
+    background-color: $btn-success;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: $radius;
+    cursor: pointer;
+  }
+
+  .cancelBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+  }
+}
+
+.openAddBtn {
+  background: transparent;
+  border: none;
+  color: $text-light;
+  width: 100%;
+  text-align: left;
+  padding: 8px;
+  border-radius: $radius;
+  cursor: pointer;
+  &:hover {
+    background-color: rgba(9, 30, 66, 0.08);
+  }
+}

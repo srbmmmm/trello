@@ -1,0 +1,87 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #f4f5f7;
+  width: 600px;
+  max-width: 90%;
+  border-radius: $radius;
+  padding: 24px;
+  position: relative;
+}
+
+.header {
+  margin-bottom: 24px;
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    color: $text-main;
+  }
+  span {
+    color: $text-light;
+    font-size: 12px;
+  }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.commentSection {
+  margin-top: 20px;
+  h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .inputArea {
+    margin-bottom: 15px;
+    textarea {
+      width: 100%;
+      height: 60px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+    button {
+      background-color: $btn-primary;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      margin-top: 5px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+  }
+
+  .comment {
+    background: white;
+    padding: 10px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+    .time {
+      font-size: 10px;
+      color: $text-light;
+      display: block;
+      margin-top: 5px;
+    }
+  }
+}

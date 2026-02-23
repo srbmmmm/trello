@@ -1,0 +1,45 @@
+.card {
+  background-color: $card-bg;
+  border-radius: $radius;
+  box-shadow: $shadow-card;
+  padding: $gap-md;
+  margin-bottom: $gap-md;
+  cursor: pointer;
+  position: relative;
+
+  &:hover {
+    background-color: #f4f5f7;
+
+    .deleteBtn {
+      opacity: 1;
+    }
+  }
+
+  .title {
+    margin: 0;
+    font-size: 14px;
+    color: $text-main;
+  }
+
+  .meta {
+    margin-top: 6px;
+    font-size: 11px;
+    color: $text-light;
+  }
+
+  .deleteBtn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    opacity: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px;
+    color: $text-light;
+
+    &:hover {
+      color: $btn-danger;
+    }
+  }
+}

@@ -1,0 +1,64 @@
+.boardContainer {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topBar {
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  color: white;
+  font-weight: bold;
+}
+
+.canvas {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: $gap-lg;
+  display: flex;
+  align-items: flex-start;
+}
+
+.addListWrapper {
+  min-width: $list-width;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: $radius;
+  padding: 10px;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    input {
+      padding: 8px;
+      border-radius: 3px;
+      border: 2px solid $btn-primary;
+    }
+    button {
+      background: $btn-success;
+      color: white;
+      border: none;
+      padding: 6px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+  }
+
+  .placeholderBtn {
+    background: none;
+    border: none;
+    color: white;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+}
