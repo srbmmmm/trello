@@ -1,8 +1,8 @@
 // src/styles/_variables.scss
 
 // --- 1. Board & Layout Colors ---
-$board-bg: #0079bf; // Classic Trello Blue
-$list-bg: #ebecf0; // Light Grey for Lists
+$board-bg: #2e7eaf; // Classic Trello Blue
+$list-bg: #dfe1e6; // Light Grey for Lists
 $list-bg-hover: #e2e4e9; // Slightly darker when hovering specific areas
 $modal-overlay: rgba(0, 0, 0, 0.64);
 
@@ -12,7 +12,7 @@ $card-bg-hover: #f4f5f7;
 $card-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
 
 // --- 3. Typography ---
-$text-main: #172b4d; // Dark Blue-Grey (Primary Text)
+$text-main: #40424b; // Dark Blue-Grey (Primary Text)
 $text-light: #5e6c84; // Light Grey (Metadata, timestamps)
 $text-on-dark: #ffffff; // Text on Board Header/Buttons
 $link-color: #0052cc;
@@ -40,7 +40,7 @@ $input-border-focus: #0079bf;
 $divider-color: rgba(9, 30, 66, 0.13);
 
 // --- 6. Comments ---
-$comment-bubble-bg: #f4f5f7;
+$comment-bubble-bg: #dfe1e6;
 
 // --- 7. Dimensions & Spacing ---
 $list-width: 272px;
