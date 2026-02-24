@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { BoardData, List, Card } from "@/types/kanban";
+import { INITIAL_BOARD_DATA, INITIAL_BOARD_TITLE } from "@/data/initialBoard";
 
 interface BoardContextType {
   boardData: BoardData;
@@ -15,7 +16,6 @@ interface BoardContextType {
   addCard: (listId: string, title: string) => void;
   deleteCard: (listId: string, cardId: string) => void;
   addComment: (listId: string, cardId: string, text: string) => void;
-  // NEW: Move Card Action
   moveCard: (
     sourceListId: string,
     targetListId: string,
@@ -31,7 +31,7 @@ const TITLE_KEY = "kanban-board-title-v1";
 
 export const BoardProvider = ({ children }: { children: React.ReactNode }) => {
   const [boardData, setBoardData] = useState<BoardData>({ lists: [] });
-  const [boardTitle, setBoardTitle] = useState("Demo Board");
+  const [boardTitle, setBoardTitle] = useState(INITIAL_BOARD_TITLE);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -43,10 +43,19 @@ export const BoardProvider = ({ children }: { children: React.ReactNode }) => {
         try {
           setBoardData(JSON.parse(savedData));
         } catch (e) {
-          console.error(e);
+          console.error("Failed to parse saved data, using initial data", e);
+          setBoardData(INITIAL_BOARD_DATA);
         }
+      } else {
+        // No saved data, use initial data
+        setBoardData(INITIAL_BOARD_DATA);
       }
-      if (savedTitle) setBoardTitle(savedTitle);
+      if (savedTitle) {
+        setBoardTitle(savedTitle);
+      } else {
+        // No saved title, use initial data
+        setBoardTitle(INITIAL_BOARD_TITLE);
+      }
       setIsLoaded(true);
     }
   }, []);
