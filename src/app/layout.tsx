@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.scss"; // <-- Update this line
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 export const metadata: Metadata = {
   title: "My Next.js SCSS App",
@@ -13,7 +14,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <ErrorBoundary>
+        <body>{children}</body>
+      </ErrorBoundary>
     </html>
   );
 }
