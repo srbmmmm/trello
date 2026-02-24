@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Architecture
 
-## Getting Started
+### Project Overview
 
-First, run the development server:
+This is a Trello-like Kanban board built with **Next.js**, **TypeScript**, and **React**. It allows users to create lists, add cards, add comments to cards, and drag-and-drop cards between lists. Data persists in the browser's `localStorage`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Folder Structure
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **src/**
+  - **app/**
+    - favicon.ico
+    - globals.scss
+    - layout.tsx
+    - page.tsx
+  - **components/**
+    - **Board/**
+      - index.ts
+      - style.module.scss
+      - view.tsx
+    - **CardItem/**
+      - index.ts
+      - style.module.scss
+      - view.tsx
+    - **CardModal/**
+      - index.ts
+      - style.module.scss
+      - view.tsx
+    - **ListColumn/**
+      - AddCardForm.tsx
+      - CardsContainer.tsx
+      - index.ts
+      - ListHeader.tsx
+      - ListMenu.tsx
+      - style.module.scss
+      - view.tsx
+  - **context/**
+    - BoardContext.tsx
+  - **data/**
+    - initialBoard.ts
+  - **hooks/**
+    - useAddCard.ts
+    - useAddList.ts
+    - useBoardTitle.ts
+    - useCardDragDrop.ts
+    - useListMenu.ts
+  - **styles/**
+    - \_variables.scss
+  - **types/**
+    - kanban.ts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### State Management
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The global state is managed by `BoardContext`. It holds the entire board data (`BoardData`) and board title. It provides action functions to modify lists, cards, and comments. All state updates trigger re-renders and automatically save to `localStorage`.
 
-## Learn More
+**Key actions:**
 
-To learn more about Next.js, take a look at the following resources:
+- `addList`, `updateListTitle`, `deleteList`, `clearListCards`
+- `addCard`, `deleteCard`
+- `addComment`
+- `moveCard` (reorder cards within or across lists)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Custom Hooks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Custom hooks encapsulate reusable logic, making components cleaner and easier to test.
 
-## Deploy on Vercel
+| Hook              | Purpose                                                            |
+| ----------------- | ------------------------------------------------------------------ |
+| `useBoardTitle`   | Manages editing state of the board title (inline edit)             |
+| `useAddList`      | Handles the form for adding a new list (open/close, input, submit) |
+| `useAddCard`      | Handles the form for adding a new card inside a list               |
+| `useListMenu`     | Manages the popup menu of a list (open/close, view switching)      |
+| `useCardDragDrop` | Encapsulates drag-and-drop logic for cards (uses `react-dnd`)      |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Component Hierarchy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Board** (DndProvider)
+  - **BoardTitle** (uses `useBoardTitle`)
+  - **ListColumn** (multiple)
+    - **ListHeader** (uses `useListMenu`)
+      - **ListMenu** (popup)
+    - **CardsContainer** (droppable for empty lists)
+      - **CardItem** (uses `useCardDragDrop`)
+    - **AddCardForm** (uses `useAddCard`)
+  - **CardModal** (modal overlay)
+
+text
+All components are functional and use `useBoard` context to read/write data.
+
+### Drag & Drop
+
+- Implemented with `react-dnd` and `HTML5Backend`.
+- **Cards** are draggable; the drag source is `CardItem`.
+- **Drop targets**:
+  - `CardsContainer` inside each list (for reordering within the same list)
+  - The empty list container (to move a card into an empty list)
+  - `CardItem` itself acts as a drop target for reordering (via `useCardDragDrop` hover logic)
+- The `moveCard` action updates the board state immutably.
+
+### Styling
+
+- **SCSS Modules** (`*.module.scss`) for component-scoped styles.
+- Global variables and mixins defined in `src/styles/_variables.scss` and imported in components where needed.
+- Responsive design with media queries (mobile, tablet) for lists, modals, and scrollbars.
+- Custom scrollbars for horizontal scrolling on the board canvas.
+
+### Persistence
+
+- Data is stored in `localStorage` under keys `kanban-board-v1` and `kanban-board-title-v1`.
+- On first load (no saved data), initial data from `data/initialBoard.ts` is used.
+- Errors during localStorage operations are caught and logged; user is alerted.
+
+### Error Handling
+
+- Input validation prevents empty titles.
+- Index bounds checking in `moveCard`.
+- Try/catch around localStorage reads/writes.
+- An optional `ErrorBoundary` can be added to catch render errors.
